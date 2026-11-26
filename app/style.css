@@ -1,0 +1,219 @@
+/* Kalandra — National Statistics Office.
+   Paper, ink, vermilion, teal. One display serif for headlines, one grotesque
+   for figures and text. No gradients, no glass, no blur: flat colour, hard
+   rules, generous space. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('fonts/fraunces.woff2') format('woff2');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Libre Franklin';
+  src: url('fonts/libre-franklin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #faf6ee;
+  --surface: #fffdf7;
+  --ink: #1c2b28;
+  --muted: #5a635e;
+  --line: #ddd5c2;
+  --accent: #c2401a;
+  --teal: #0e6b5c;
+  --gold: #a97b12;
+  --focus: #0e6b5c;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Libre Franklin', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: #fff; }
+a { color: var(--teal); text-underline-offset: 3px; }
+main a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--ink); color: #fff; padding: 10px 16px; z-index: 10;
+}
+.skip-link:focus { left: 8px; top: 8px; color: #fff; }
+
+/* Masthead */
+.masthead { background: var(--ink); color: #fff; }
+.masthead-inner {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px 32px; padding-top: 18px; padding-bottom: 18px;
+}
+.wordmark { text-decoration: none; color: #fff; }
+.wordmark:hover { color: #fff; }
+.wordmark-name {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700;
+  font-size: 30px; letter-spacing: 0.14em; display: block; line-height: 1.1;
+}
+.wordmark-sub { font-size: 13px; color: #cfc8b4; letter-spacing: 0.02em; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.nav a {
+  color: #e8e2d2; text-decoration: none; font-size: 15px; font-weight: 600;
+  padding: 6px 2px; border-bottom: 2px solid transparent;
+}
+.nav a:hover { color: #fff; border-bottom-color: var(--accent); }
+.nav a.active { color: #fff; border-bottom-color: var(--accent); }
+
+/* Hero */
+.hero { padding: 40px 0 8px; border-bottom: 3px solid var(--ink); margin-bottom: 32px; }
+h1 {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700;
+  font-size: 58px; line-height: 1.02; letter-spacing: -0.01em; margin: 0 0 16px;
+  text-wrap: balance;
+}
+.hero-sub { font-size: 20px; max-width: 62ch; margin: 0 0 24px; color: #333f3b; }
+.headline-number {
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 16px 0; margin-bottom: 24px;
+}
+.hn-figure {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700;
+  font-size: 44px; line-height: 1; color: var(--accent);
+}
+.hn-label { font-size: 19px; font-weight: 700; margin-top: 6px; }
+.headline-number p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+
+/* Key figures: a ruled strip, not a card grid */
+.key-figures {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--ink); margin-bottom: 8px;
+}
+.kf { padding: 18px 18px 22px 0; border-right: 1px solid var(--line); }
+.kf:last-child { border-right: 0; padding-right: 0; }
+.kf + .kf { padding-left: 18px; }
+.kf-value {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700;
+  font-size: 36px; line-height: 1.05; font-variant-numeric: tabular-nums;
+}
+.kf-label { font-weight: 700; font-size: 15px; margin-top: 4px; }
+.kf-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* Sections */
+.block { padding: 12px 0 44px; }
+.block + .block { border-top: 1px solid var(--line); padding-top: 36px; }
+h2 {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700;
+  font-size: 34px; line-height: 1.15; margin: 0 0 10px; text-wrap: balance;
+}
+h3 { font-size: 20px; margin: 28px 0 8px; }
+.lede { font-size: 18px; max-width: 68ch; margin: 0 0 20px; color: #333f3b; }
+.source { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+.crumb { font-size: 15px; margin: 0 0 12px; }
+
+/* Chart tabs */
+.chart-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab {
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  background: var(--surface); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 999px; padding: 8px 18px;
+  transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.tab:hover { transform: translateY(-2px); }
+.tab.active { background: var(--ink); color: #fff; }
+.chart { width: 100%; height: auto; display: block; }
+
+/* Tables */
+.data-table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 4px; }
+.data-table th {
+  text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); border-bottom: 2px solid var(--ink); padding: 8px 10px 8px 0;
+}
+.data-table td { border-bottom: 1px solid var(--line); padding: 10px 10px 10px 0; vertical-align: middle; }
+.data-table tr:hover td { background: #f3ecdb; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.data-table th.num { text-align: right; }
+.compare-table td:first-child { font-weight: 600; }
+
+/* Buttons */
+.button {
+  display: inline-block; background: var(--accent); color: #fff;
+  font-weight: 700; font-size: 15px; text-decoration: none;
+  padding: 12px 22px; border: 0; border-radius: 4px; cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.button:hover { background: #a83515; color: #fff; transform: translateY(-2px); }
+button.button { font: inherit; font-weight: 700; }
+
+/* Fact list */
+.fact-list { list-style: none; padding: 0; margin: 0; counter-reset: fact; }
+.fact-list li {
+  counter-increment: fact; padding: 18px 0 18px 56px; position: relative;
+  border-bottom: 1px solid var(--line); font-size: 17px; max-width: 72ch;
+}
+.fact-list li::before {
+  content: counter(fact, decimal-leading-zero);
+  position: absolute; left: 0; top: 16px;
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 24px; color: var(--accent);
+}
+.note-list { padding-left: 20px; max-width: 72ch; }
+.note-list li { margin-bottom: 8px; }
+
+/* Toolbar (search, sort, compare) */
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin-bottom: 18px; }
+.toolbar label { font-size: 14px; font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+.toolbar input[type="search"], .toolbar select {
+  font: inherit; font-size: 15px; padding: 9px 12px;
+  border: 1.5px solid var(--ink); border-radius: 4px; background: var(--surface); color: var(--ink);
+}
+.toolbar input[type="search"] { min-width: 240px; }
+.verdict {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 24px;
+  margin: 4px 0 18px; color: var(--teal);
+}
+
+/* Footer */
+.footer { background: var(--ink); color: #cfc8b4; padding: 36px 0 44px; margin-top: 24px; }
+.footer p { font-size: 14px; max-width: 76ch; margin: 0 0 10px; }
+.footer strong { color: #fff; }
+
+/* Reduced motion: everything rests, nothing stays hidden. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tab, .button { transition: none; }
+}
+
+/* Print: the figures print cleanly on paper, like the yearbook. */
+@media print {
+  .masthead, .footer { background: #fff; color: var(--ink); }
+  .nav, .chart-tabs, .toolbar, .button { display: none; }
+  body { background: #fff; }
+}
+
+/* Phones */
+@media (max-width: 760px) {  body { font-size: 16px; }
+  .wrap { padding: 0 18px; }
+  h1 { font-size: 42px; }
+  .hero { padding-top: 36px; }
+  .hero-sub { font-size: 18px; }
+  .hn-figure { font-size: 34px; }
+  .key-figures { grid-template-columns: repeat(2, 1fr); }
+  .kf { padding: 14px 12px 16px 0; }
+  .kf:nth-child(2) { border-right: 0; padding-right: 0; }
+  .kf:nth-child(3) { padding-left: 0; }
+  .kf:nth-child(4) { padding-left: 12px; }
+  h2 { font-size: 28px; }
+  .data-table { font-size: 14px; display: block; overflow-x: auto; }
+  .masthead-inner { padding-top: 14px; padding-bottom: 14px; }
+  .nav a { font-size: 14px; }
+  .toolbar input[type="search"] { min-width: 0; width: 100%; }
+}
